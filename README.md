@@ -26,3 +26,7 @@ sent to an output file(s) the filename will end with one of the following:
 
 
 UUIDchg - for a complete explanation read its built in help "UUIDchg -h"
+
+GPUconnections - is for AI cluster Blueprints that use a rail-optimized
+                 topology. It produces a GPU NIC <-> leaf interface connectivity
+                 information list.
