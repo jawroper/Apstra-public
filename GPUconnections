@@ -236,7 +236,7 @@ get-BPNumber(){
 do-qe-linklabel(){
   echo "{\"query\": \"match( node('system', name='GPU_Host', role='generic') .out('hosted_interfaces') .node('interface', name='GPU_Interface') .out('link') .node('link', name='GPU_Link') .in_('link') .node('interface', name='leaf_interface') .in_('hosted_interfaces') .node('system', name='leaf') .out('part_of_rack') .node('rack', name='Stripe'), node(name='GPU_Link') .in_('composed_of') .node('rail', name='rail'))\"}" > /tmp/qeleafs
     curl -s -H "AuthToken: ${AOStoken}" -H "Content-Type: application/json" -k -X POST https://$AOSIP/api/blueprints/${fromBPUUID}/qe --data-binary @/tmp/qeleafs |
-      jq -r '.items[] | [ .GPU_Host.label, .GPU_Interface.if_name, .Stripe.label, .leaf.hostname, .leaf_interface.if_name, .leaf_interface.l3_mtu, .rail.label, .rail.index ] | @tsv'
+      jq -r '.items[] | [ .GPU_Host.label, .GPU_Interface.if_name, .Stripe.label, .leaf.hostname, .leaf_interface.if_name, .rail.label, .rail.index,  .leaf_interface.l3_mtu  ] | @tsv'
 }
 #####
 #
