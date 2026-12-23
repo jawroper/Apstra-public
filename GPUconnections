@@ -100,7 +100,7 @@ help-info(){
     echo ""
     echo "  The output is <tab> seperated with the columns being:"
     echo ""
-    echo "   server_name \t server_nic_name \t stripe_name \t leaf_name \t leaf_interface \t leaf_interface_MTU \t rail_name \t rail_number"
+    echo "   server_name \t server_nic_name \t stripe_name \t leaf_name \t leaf_interface \t rail_name \t rail_number \t leaf_interface_MTU "
     echo ""
     echo "  syntax: "
     echo "      GPUconnections -ai|--Apstraip <Apstra-ip>     *"
