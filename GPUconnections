@@ -104,8 +104,8 @@ help-info(){
     echo ""
     echo "  syntax: "
     echo "      GPUconnections -ai|--Apstraip <Apstra-ip>     *"
-    echo "                     -au|--Apstrauid <Apstra-uid>   *^"
-    echo "                     -ap|--Apstrapwd <Apstra-pwd>   *^"
+    echo "                     -au|--Apstrauid <Apstra-uid>   *"
+    echo "                     -ap|--Apstrapwd <Apstra-pwd>   *"
     echo "                      -h|--help"
     echo ""
     echo "               * = required"
@@ -233,6 +233,11 @@ get-BPNumber(){
      if [ $DEBUG -eq 1 ]; then output-debug "R:(get-BPdetails) K:(fromsponse) $fromsponse"; fi
   done
 }
+#####
+#
+# called by main() to query the GraphDB of the selected BP for connectivity information
+#
+#####
 do-qe-linklabel(){
   echo "{\"query\": \"match( node('system', name='GPU_Host', role='generic') .out('hosted_interfaces') .node('interface', name='GPU_Interface') .out('link') .node('link', name='GPU_Link') .in_('link') .node('interface', name='leaf_interface') .in_('hosted_interfaces') .node('system', name='leaf') .out('part_of_rack') .node('rack', name='Stripe'), node(name='GPU_Link') .in_('composed_of') .node('rail', name='rail'))\"}" > /tmp/qeleafs
     curl -s -H "AuthToken: ${AOStoken}" -H "Content-Type: application/json" -k -X POST https://$AOSIP/api/blueprints/${fromBPUUID}/qe --data-binary @/tmp/qeleafs |
